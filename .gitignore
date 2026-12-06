@@ -16,17 +16,20 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+*.egg-info/
+build/
+dist/
 
 # Private media and runtime assets
-images/*
-!images/.gitkeep
-res/*
-!res/.gitkeep
-v2/jarx/
-v2/classes/
-v2/template.bin
-v2/upload-cfg.txt
-v2/.send_stage
+assets/images/*
+!assets/images/.gitkeep
+assets/res/*
+!assets/res/.gitkeep
+assets/v2/jarx/
+assets/v2/classes/
+assets/v2/template.bin
+assets/v2/upload-cfg.txt
+assets/v2/.send_stage
 
 # OS/editor
 .DS_Store

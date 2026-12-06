@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from enum import Enum
 from typing import Any, Generic, Mapping, TypeAlias, TypeGuard, TypeVar, TypedDict
 
-from core.web_api import DouyinPmCliClient
+from ..core.web_api import DouyinPmCliClient
 
 class ExecuteResponse(TypedDict):
     success: bool

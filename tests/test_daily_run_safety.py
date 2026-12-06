@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
 
 # Keep imports hermetic: the copied source can be imported without dotenv or
 # creating a filesystem logger, and no ambient credentials are used.
@@ -20,14 +20,14 @@ dotenv = types.ModuleType("dotenv")
 dotenv.load_dotenv = lambda *args, **kwargs: False
 sys.modules["dotenv"] = dotenv
 
-logger_module = types.ModuleType("utils.logger")
+logger_module = types.ModuleType("douyin_spark.utils.logger")
 logger_module.setup_logger = lambda *args, **kwargs: logging.getLogger(
     "remediation-tests"
 )
-sys.modules["utils.logger"] = logger_module
+sys.modules["douyin_spark.utils.logger"] = logger_module
 
 with patch.dict(os.environ, {}, clear=True):
-    import daily_run  # noqa: E402
+    from douyin_spark import daily_run  # noqa: E402
 
 
 

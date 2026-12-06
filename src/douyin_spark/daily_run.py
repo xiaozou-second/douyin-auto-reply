@@ -20,15 +20,17 @@ from datetime import datetime, timezone, timedelta
 
 from dotenv import load_dotenv
 
-load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
+from .paths import ENV_FILE, STATE_FILE as STATE_FILE_PATH
 
-from core.tasks import DeliveryResult, runTasks
-from utils.alert_mail import send_mail
-from utils.logger import setup_logger
+load_dotenv(ENV_FILE)
+
+from .core.tasks import DeliveryResult, runTasks
+from .utils.alert_mail import send_mail
+from .utils.logger import setup_logger
 
 logger = setup_logger(level="INFO")
 
-STATE_FILE = os.path.join(os.path.dirname(__file__), ".send_state.json")
+STATE_FILE = str(STATE_FILE_PATH)
 BEIJING_TZ = timezone(timedelta(hours=8))
 
 # 发送窗口默认值，仅在 .env 未设置时生效。窗口长度由起止时间共同决定。

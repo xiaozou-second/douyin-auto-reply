@@ -12,19 +12,19 @@ from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
 
 dotenv = types.ModuleType("dotenv")
 dotenv.load_dotenv = lambda *args, **kwargs: False
 sys.modules["dotenv"] = dotenv
 
-logger_module = types.ModuleType("utils.logger")
+logger_module = types.ModuleType("douyin_spark.utils.logger")
 logger_module.setup_logger = lambda *args, **kwargs: logging.getLogger(
     "remediation-alert-tests"
 )
-sys.modules["utils.logger"] = logger_module
+sys.modules["douyin_spark.utils.logger"] = logger_module
 
-import daily_run  # noqa: E402
+from douyin_spark import daily_run  # noqa: E402
 
 # 合成目标 ID，与真实生产值无关；真实值由 .env 的 DOUYIN_TARGET_ID 提供。
 TARGET_ID = "9990000000000000001"

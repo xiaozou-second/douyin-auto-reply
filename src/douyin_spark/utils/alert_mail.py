@@ -10,7 +10,7 @@ import os
 import smtplib
 from email.mime.text import MIMEText
 
-from utils.logger import setup_logger
+from .logger import setup_logger
 
 logger = setup_logger(level="INFO")
 

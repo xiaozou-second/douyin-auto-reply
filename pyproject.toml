@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "douyin-spark-auto-reply"
+version = "1.0.0"
+description = "抖音续火花自动发图服务"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "python-dotenv==1.2.2",
+]
+keywords = ["douyin", "automation", "playwright", "cron"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: POSIX :: Linux",
+]
+
+[project.optional-dependencies]
+skills = [
+  "openai>=1.0",
+  "requests>=2.32",
+]
+dev = [
+  "pytest>=8,<10",
+]
+
+[project.scripts]
+douyin-spark-check = "douyin_spark.check_sessionid:cli"
+douyin-spark-daily = "douyin_spark.daily_run:main"
+douyin-spark-update-sessionid = "douyin_spark.update_sessionid:main"
+douyin-spark-verify = "douyin_spark.verify_sessionid:main"
+
+[project.urls]
+Repository = "https://github.com/xiaozou-second/douyin-auto-reply"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

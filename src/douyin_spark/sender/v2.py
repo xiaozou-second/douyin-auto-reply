@@ -1,7 +1,9 @@
 import subprocess, re, urllib.parse, urllib.request, urllib.error, ssl, random, json, base64, time, uuid, sys, os, traceback
+from pathlib import Path
 
-V2 = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(V2)
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+V2 = str(PROJECT_ROOT / 'assets' / 'v2')
+ROOT = str(PROJECT_ROOT)
 JARX = os.path.join(V2, 'jarx')
 CP = os.pathsep.join([
     os.path.join(JARX, 'BOOT-INF', 'classes'),
@@ -176,7 +178,7 @@ def main():
         fail('env', '%s: %s' % (type(error).__name__, error))
 
     set_stage('upload')
-    with open(V2 + '/upload-cfg.txt', 'w') as f:
+    with open(os.path.join(V2, 'upload-cfg.txt'), 'w') as f:
         for it in [sid, user_id, ms, s_v_web_id, s_v_web_id, uifid, cookie_str, image]:
             f.write(base64.b64encode(it.encode()).decode() + '\n')
     r = subprocess.run(['java', '-cp', CP, 'UploadOnly'], capture_output=True, text=True, timeout=300)

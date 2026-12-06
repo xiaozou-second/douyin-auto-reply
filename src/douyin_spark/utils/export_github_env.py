@@ -2,6 +2,8 @@ import json
 import os
 import sys
 
+from ..paths import ENV_FILE
+
 
 def fail(message: str) -> None:
     print(message, file=sys.stderr)
@@ -72,7 +74,7 @@ def main() -> None:
             dotenv_map[str(key)] = env_value
 
     dotenv_lines = [f"{key}={to_dotenv_value(value)}" for key, value in dotenv_map.items()]
-    with open(".env", "w", encoding="utf-8") as dotenv_file:
+    with open(ENV_FILE, "w", encoding="utf-8") as dotenv_file:
         dotenv_file.write("\n".join(dotenv_lines) + "\n")
 
     print(

@@ -7,17 +7,17 @@ from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
 os.environ.clear()
 
-logger_module = types.ModuleType("utils.logger")
+logger_module = types.ModuleType("douyin_spark.utils.logger")
 logger_module.setup_logger = lambda *args, **kwargs: __import__("logging").getLogger(
     "remediation-tests"
 )
-sys.modules["utils.logger"] = logger_module
+sys.modules["douyin_spark.utils.logger"] = logger_module
 
-import core.tasks as tasks  # noqa: E402
-from core.web_api import JarCallError, JarCallResult  # noqa: E402
+from douyin_spark.core import tasks  # noqa: E402
+from douyin_spark.core.web_api import JarCallError, JarCallResult  # noqa: E402
 
 
 class _RecordingLogger:

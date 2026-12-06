@@ -10,7 +10,7 @@ GET 探测，不发送任何消息，不修改任何状态。
   unknown -> 网络错误/非 JSON/未预期响应，只记日志，不发邮件
 
 邮件配置从 .env 读取，键名 ALERT_EMAIL_*。
-用法：.venv/bin/python3 check_sessionid.py [--test]
+用法：.venv/bin/douyin-spark-check [--test]
   --test  强制发送一封标记为测试的告警邮件，不写入状态文件
 退出码：0=正常或不确定，1=已确认失效，2=配置缺失
 """
@@ -25,13 +25,14 @@ from email.mime.text import MIMEText
 
 from dotenv import load_dotenv
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-load_dotenv(os.path.join(BASE_DIR, ".env"))
+from .paths import CHECK_STATE_FILE, ENV_FILE, LOGS_DIR
+
+load_dotenv(ENV_FILE)
 
 USER_ID = os.getenv("DOUYIN_USER_ID", "").strip()
 BEIJING_TZ = timezone(timedelta(hours=8))
-STATE_FILE = os.path.join(BASE_DIR, ".session_check_state.json")
-LOG_FILE = os.path.join(BASE_DIR, "logs", "session-check.log")
+STATE_FILE = str(CHECK_STATE_FILE)
+LOG_FILE = str(LOGS_DIR / "session-check.log")
 
 AUTH_URL = "https://www.douyin.com/aweme/v1/web/im/upload/config/v2"
 USER_AGENT = (
@@ -229,5 +230,9 @@ def main() -> int:
     return 0
 
 
-if __name__ == "__main__":
+def cli() -> None:
     raise SystemExit(main())
+
+
+if __name__ == "__main__":
+    cli()

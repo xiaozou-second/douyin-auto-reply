@@ -1,10 +1,10 @@
 from dataclasses import dataclass
 import time
 
-from utils.logger import setup_logger
-from utils.config import get_config, get_userData
+from ..utils.logger import setup_logger
+from ..utils.config import get_config, get_userData
 from .web_api import DouyinPmCliClient, JarCallError
-from skills import execute_skill
+from ..skills import execute_skill
 
 config = get_config()
 userData = get_userData()

@@ -2,8 +2,8 @@ import os, sys
 from enum import Enum
 import json
 import logging
-from utils.logger import setup_logger
-from skills import get_available_skills
+from .logger import setup_logger
+from ..skills import get_available_skills
 
 logger = setup_logger(level=logging.DEBUG)
 

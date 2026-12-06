@@ -4,10 +4,10 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
 
-import skills.send_image as send_image_module  # noqa: E402
-from core.web_api import JarCallResult  # noqa: E402
+from douyin_spark.skills import send_image as send_image_module  # noqa: E402
+from douyin_spark.core.web_api import JarCallResult  # noqa: E402
 
 
 class _FakeClient:

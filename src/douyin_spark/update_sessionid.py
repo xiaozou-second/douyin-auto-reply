@@ -1,7 +1,7 @@
 """
 只更新 .env 中 SESSIONID_<user_id> 一行为新值，其余内容原样保留。
 新值从环境变量 NEW_SESSIONID 读取，不回显。先备份 .env 再原子替换。
-用法：NEW_SESSIONID=xxx python3 update_sessionid.py
+用法：NEW_SESSIONID=xxx .venv/bin/douyin-spark-update-sessionid
 """
 import os
 import shutil
@@ -9,7 +9,9 @@ import time
 
 from dotenv import load_dotenv
 
-ENV_PATH = ".env"
+from .paths import ENV_FILE
+
+ENV_PATH = ENV_FILE
 load_dotenv(ENV_PATH)
 
 # 账号 ID 从 .env 读取，不再硬编码（与 check_sessionid.py 一致）。
@@ -59,7 +61,7 @@ def main():
         return
 
     # 原子写
-    tmp = ENV_PATH + ".tmp"
+    tmp = f"{ENV_PATH}.tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.writelines(out)
     os.chmod(tmp, 0o600)

@@ -8,9 +8,9 @@ from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
 
-import core.web_api as web_api  # noqa: E402
+from douyin_spark.core import web_api  # noqa: E402
 
 
 ARG_SECRET = "ARGV_SECRET_SENTINEL"

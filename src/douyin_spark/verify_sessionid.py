@@ -1,7 +1,7 @@
 """
 只读验证：用给定 sessionid 调用抖音图片上传授权接口，判断 sessionid 是否有效。
 不发送任何消息，只做 GET 授权探测。sessionid 从环境变量 NEW_SESSIONID 读取，不写入文件、不回显。
-用法：NEW_SESSIONID=xxx python3 verify_sessionid.py
+用法：NEW_SESSIONID=xxx .venv/bin/douyin-spark-verify
 """
 import os
 import json
@@ -10,13 +10,15 @@ import urllib.request
 
 from dotenv import load_dotenv
 
-load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
+from .paths import ENV_FILE
+
+load_dotenv(ENV_FILE)
 
 # 账号 ID 从 .env 读取，不再硬编码（与 check_sessionid.py 一致）。
 USER_ID = os.getenv("DOUYIN_USER_ID", "").strip()
 
 
-def load_env(path=".env"):
+def load_env(path=ENV_FILE):
     env = {}
     with open(path, encoding="utf-8") as f:
         for line in f:

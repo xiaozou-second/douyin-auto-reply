@@ -12,6 +12,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Optional
 
+from .. import paths
+
 logger = logging.getLogger("app")
 
 # Max bytes to dump from each stream (raw dump, lossless via base64).
@@ -108,13 +110,7 @@ class DouyinPmCliClient:
         self.timeout_sec = timeout_sec
 
         self.java_path = Path(java_path) if java_path else self._auto_find_java()
-        self.jar_path = (
-            Path(jar_path)
-            if jar_path
-            else Path(__file__).parent.parent
-            / "res"
-            / "kol_dy_msg-1.0.4-SNAPSHOT-private-message-cli.jar"
-        )
+        self.jar_path = Path(jar_path) if jar_path else paths.DEFAULT_JAR
 
     # ---------- property helpers ----------
     @staticmethod
@@ -498,8 +494,8 @@ class DouyinPmCliClient:
         )
 
     # ---- v2 self-signed send path (browser-equivalent signing) ----
-    _V2_SCRIPT = str(Path(__file__).resolve().parent.parent / "v2" / "send_v2.py")
-    _V2_STAGE_FILE = str(Path(__file__).resolve().parent.parent / "v2" / ".send_stage")
+    _V2_SCRIPT = str(paths.V2_SCRIPT)
+    _V2_STAGE_FILE = str(paths.V2_STAGE_FILE)
     _V2_PRE_SEND_STAGES = frozenset({"start", "args", "env", "upload", "token", "guard"})
     _V2_ATTEMPTS = 2
 

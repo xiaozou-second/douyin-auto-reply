@@ -3,6 +3,7 @@ from typing import Any, Mapping
 import random
 import os
 from .base import BaseSkill, DouyinPmCliClient, ExecuteResponse
+from ..paths import IMAGES_DIR
 
 
 @dataclass(slots=True)
@@ -19,10 +20,7 @@ class SendImageSkill(BaseSkill[SendImageSkillConfig]):
         raw = raw or {}
         image_paths = raw.get("image_paths", [])
         if not image_paths:
-            default_path = os.path.join(
-                os.path.dirname(__file__), "..", "images", "spark.png"
-            )
-            image_paths = [os.path.abspath(default_path)]
+            image_paths = [str(IMAGES_DIR / "spark.png")]
         return SendImageSkillConfig(image_paths=image_paths)
 
     def execute(
