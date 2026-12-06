@@ -1,0 +1,8 @@
+# Adjust /path/to/douyin-spark and the interpreter path.
+# The daily_run.py trigger must be on the same day as SEND_WINDOW_START.
+
+# 21:30 credential probe (read-only, no message send)
+30 21 * * * cd /path/to/douyin-spark && .venv/bin/python3 check_sessionid.py >> logs/session-check.log 2>&1
+
+# 22:00 daily send; set SEND_WINDOW_START=22:00 (or change this line too)
+0 22 * * * cd /path/to/douyin-spark && .venv/bin/python3 daily_run.py >> logs/cron.log 2>&1
