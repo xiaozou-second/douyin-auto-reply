@@ -1,5 +1,8 @@
 # Configuration
 
+完整上手流程（含目标 ID 的获取和首次验证）见
+[getting-started.md](getting-started.md)。
+
 Copy `.env.example` to `.env` and replace every placeholder. `.env` is
 ignored by Git.
 

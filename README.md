@@ -41,6 +41,8 @@
 
 ## 快速开始
 
+完整的安装、目标配置和首次发送步骤见 **[docs/getting-started.md](docs/getting-started.md)**。
+
 ```bash
 git clone https://github.com/xiaozou-second/douyin-auto-reply.git
 cd douyin-auto-reply
@@ -61,6 +63,14 @@ COOKIES_USER_ID=<full-cookie-header>
 
 TASKS=[{"user_id":"USER_ID","username":"account-label","targets":[{"conversation_id":"CONVERSATION_ID","conversation_short_id":"SHORT_ID"}]}]
 ```
+
+### 配置目标
+
+真正决定“发给谁”的是 `TASKS[].targets` 里的 `conversation_id` 和
+`conversation_short_id`；`DOUYIN_TARGET_ID` 只是一个用于每日去重的稳定键，
+不参与发送寻址。当前版本只建议配置一个目标，多目标没有逐目标去重。
+
+完整的目标 ID 获取步骤见 [docs/getting-started.md#2-配置目标](docs/getting-started.md#2-配置目标)。
 
 然后准备私有发送资产（见下一节），再执行：
 
@@ -122,6 +132,7 @@ PYTHONPATH=src python -m douyin_spark.check_sessionid
 
 ## 文档
 
+- [从零开始：安装、目标与首次发送](docs/getting-started.md)
 - [架构与投递状态机](docs/architecture.md)
 - [环境变量与任务配置](docs/configuration.md)
 - [私有 JAR / v2 资产布局](docs/private-assets.md)
