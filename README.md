@@ -63,7 +63,7 @@ cp .env.example .env
 检查凭据（只读，不发消息）：
 
 ```bash
-.venv/bin/python3 verify_sessionid.py
+NEW_SESSIONID=<32位 sessionid> .venv/bin/python3 verify_sessionid.py
 .venv/bin/python3 check_sessionid.py
 ```
 
